@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { FaStar } from "react-icons/fa6";
 
 type PageProps = {
@@ -11,6 +12,11 @@ export default async function RecipeDetails({ params }: PageProps) {
   const { id } = await params;
 
   const response = await fetch(`https://dummyjson.com/recipes/${id}`);
+
+  if (!response.ok) {
+    notFound();
+  }
+
   const recipe = await response.json();
 
   return (
